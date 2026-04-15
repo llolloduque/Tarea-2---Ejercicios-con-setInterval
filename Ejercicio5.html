@@ -6,6 +6,27 @@
     <title>Document</title>
 </head>
 <body>
-    
+  <button></button>
 </body>
+<script>
+    Math.floor(Math.random() * 10) 
+let numeroActual = 1
+let intervalo = null
+
+function jugar() {
+  intervalo = setInterval(function() {
+    numeroActual = Math.floor(Math.random() * 10) + 1
+    display.innerHTML = numeroActual
+  }, 200)
+}
+
+function parar() {
+  clearInterval(intervalo)
+  if (numeroActual === 7) {
+    resultado.innerHTML = "¡Ganaste!"
+  } else {
+    resultado.innerHTML = "Era el " + numeroActual + ", inténtalo de nuevo."
+  }
+}
+</script>
 </html>

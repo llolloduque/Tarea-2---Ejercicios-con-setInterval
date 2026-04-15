@@ -6,6 +6,37 @@
     <title>Document</title>
 </head>
 <body>
-    
+    <p id="resultado">10</p>
+    <button id="iniciar">iniciar</button>
+    <button id="Parar">Parar</button>
+
 </body>
+<script>
+     let cuenta = 10
+     let intervalo = null
+    const resultado = document.getElementById("resultado")
+    const buttoniniciar = document.getElementById("iniciar")
+    const buttonparar =document.getElementById("Parar")
+
+
+   
+buttoniniciar.addEventListener("click", function(){
+    cuenta = 10;
+resultado.innerHTML = cuenta;
+  intervalo = setInterval(function() {
+    cuenta--;
+    resultado.innerHTML = cuenta
+
+    if (cuenta === 0) {
+      clearInterval(intervalo)
+      resultado.innerHTML = "¡Tiempo!"
+    }
+  }, 1000)
+})
+
+buttonparar.addEventListener("click", function() {
+  clearInterval(intervalo);
+  intervalo = null;
+})
+</script>
 </html>

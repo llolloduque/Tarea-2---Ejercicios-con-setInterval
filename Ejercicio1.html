@@ -6,6 +6,16 @@
     <title>Document</title>
 </head>
 <body>
-    
+    <p id="reloj">La hora mi niño  </p>
 </body>
+<script>
+     const reloj = document.getElementById("reloj")
+   
+    function actualizarHora() {
+    const ahora = new Date()
+    reloj.innerHTML = ahora.toLocaleTimeString()
+}
+actualizarHora()
+ setInterval(actualizarHora, 1000)
+</script>
 </html>

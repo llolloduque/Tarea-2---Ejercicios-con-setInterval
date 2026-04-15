@@ -6,6 +6,42 @@
     <title>Document</title>
 </head>
 <body>
-    
+    <p id="parrafo">Alternar</p>
+    <button id="iniciar">iniciar</button>
+    <button id="Detener">Detener</button>
+
 </body>
+<script>
+     const parrafo = document.getElementById("parrafo")
+    const buttoniniciar = document.getElementById("iniciar")
+    const buttondetener =document.getElementById("Detener")
+    let visible = true
+    let intervalo = null
+    intervalo = setInterval(function(){
+        visible = !visible
+        if(visible){
+            parrafo.style.visibility = "visible"
+        } else{
+            parrafo.style.visibility = "hidden"
+        }
+    }, 500)
+    buttoniniciar.addEventListener("click", function(){
+    cuenta = 10;
+resultado.innerHTML = cuenta;
+  intervalo = setInterval(function() {
+    cuenta--;
+    resultado.innerHTML = cuenta
+
+    if (cuenta === 0) {
+      clearInterval(intervalo)
+     
+    }
+  }, 1000)
+})
+
+buttondetener.addEventListener("click", function() {
+  clearInterval(intervalo);
+  intervalo = null;
+})
+</script>
 </html>
