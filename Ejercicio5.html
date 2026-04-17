@@ -8,14 +8,14 @@
 <body>
   <button></button>
 </body>
- <h2>Parar el numero</h2>
+   <h2>Juego: Parar el número</h2>
 
   <h1 id="display">0</h1>
   <p id="resultado"></p>
 
-  <button onclick="jugar()">Jugar</button>
-  <button onclick="parar()">¡Para!</button>
-  <button onclick="reiniciar()">Jugar de nuevo</button>
+  <button id="jugar">Jugar</button>
+  <button id="parar">¡Para!</button>
+  <button id="reiniciar">Jugar de nuevo</button>
 
   <script>
     let numeroActual = 1;
@@ -24,29 +24,38 @@
     const display = document.getElementById("display");
     const resultado = document.getElementById("resultado");
 
-    function jugar() {
+    const botonJugar = document.getElementById("jugar");
+    const botonParar = document.getElementById("parar");
+    const botonReiniciar = document.getElementById("reiniciar");
+
+    botonJugar.addEventListener("click", function() {
+
       clearInterval(intervalo);
 
-      intervalo = setInterval(() => {
+      intervalo = setInterval(function() {
         numeroActual = Math.floor(Math.random() * 10) + 1;
         display.innerHTML = numeroActual;
       }, 200);
 
       resultado.innerHTML = "";
-    }
+    });
 
-    function parar() {
+    botonParar.addEventListener("click", function() {
       clearInterval(intervalo);
 
       if (numeroActual === 7) {
-        resultado.innerHTML = "Ganaste";
+        resultado.innerHTML = "¡Ganaste!";
       } else {
-        resultado.innerHTML = "Era el " + numeroActual + ", intentalo de nuevo.";
+        resultado.innerHTML = "Era el " + numeroActual + ", inténtalo de nuevo.";
       }
-    }
+    });
 
-    function reiniciar() {
-      jugar();
-    }
+    botonReiniciar.addEventListener("click", function() {
+      display.innerHTML = "0";
+      resultado.innerHTML = "";
+      clearInterval(intervalo);
+      intervalo = null;
+    });
   </script>
+
 </html>

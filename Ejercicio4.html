@@ -6,13 +6,15 @@
     <title>Document</title>
 </head>
 <body>
-    <div style="width: 300px; border: 1px solid #000;">
+ <h2>Barra de progreso</h2>
+
+  <div style="width: 300px; border: 1px solid black;">
     <div id="barra" style="width: 0%; height: 20px; background: green;"></div>
   </div>
 
   <p id="resultado"></p>
 
-  <button onclick="iniciar()">Iniciar</button>
+  <button id="iniciar">Iniciar</button>
 
   <script>
     let progreso = 0;
@@ -20,15 +22,17 @@
 
     const barra = document.getElementById("barra");
     const resultado = document.getElementById("resultado");
+    const boton = document.getElementById("iniciar");
 
-    function iniciar() {
+    boton.addEventListener("click", function() {
+
       progreso = 0;
+      barra.style.width = "0%";
       resultado.innerHTML = "";
+
       clearInterval(intervalo);
 
-      barra.style.width = "0%";
-
-      intervalo = setInterval(() => {
+      intervalo = setInterval(function() {
         progreso++;
         barra.style.width = progreso + "%";
 
@@ -38,7 +42,7 @@
           resultado.innerHTML = "¡Completado!";
         }
       }, 100);
-    }
+    });
   </script>
 
 </body>
