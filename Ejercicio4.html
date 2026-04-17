@@ -6,6 +6,40 @@
     <title>Document</title>
 </head>
 <body>
-    
+    <div style="width: 300px; border: 1px solid #000;">
+    <div id="barra" style="width: 0%; height: 20px; background: green;"></div>
+  </div>
+
+  <p id="resultado"></p>
+
+  <button onclick="iniciar()">Iniciar</button>
+
+  <script>
+    let progreso = 0;
+    let intervalo = null;
+
+    const barra = document.getElementById("barra");
+    const resultado = document.getElementById("resultado");
+
+    function iniciar() {
+      progreso = 0;
+      resultado.innerHTML = "";
+      clearInterval(intervalo);
+
+      barra.style.width = "0%";
+
+      intervalo = setInterval(() => {
+        progreso++;
+        barra.style.width = progreso + "%";
+
+        if (progreso >= 100) {
+          clearInterval(intervalo);
+          intervalo = null;
+          resultado.innerHTML = "¡Completado!";
+        }
+      }, 100);
+    }
+  </script>
+
 </body>
 </html>

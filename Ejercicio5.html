@@ -8,25 +8,45 @@
 <body>
   <button></button>
 </body>
-<script>
-    Math.floor(Math.random() * 10) 
-let numeroActual = 1
-let intervalo = null
+ <h2>Parar el numero</h2>
 
-function jugar() {
-  intervalo = setInterval(function() {
-    numeroActual = Math.floor(Math.random() * 10) + 1
-    display.innerHTML = numeroActual
-  }, 200)
-}
+  <h1 id="display">0</h1>
+  <p id="resultado"></p>
 
-function parar() {
-  clearInterval(intervalo)
-  if (numeroActual === 7) {
-    resultado.innerHTML = "¡Ganaste!"
-  } else {
-    resultado.innerHTML = "Era el " + numeroActual + ", inténtalo de nuevo."
-  }
-}
-</script>
+  <button onclick="jugar()">Jugar</button>
+  <button onclick="parar()">¡Para!</button>
+  <button onclick="reiniciar()">Jugar de nuevo</button>
+
+  <script>
+    let numeroActual = 1;
+    let intervalo = null;
+
+    const display = document.getElementById("display");
+    const resultado = document.getElementById("resultado");
+
+    function jugar() {
+      clearInterval(intervalo);
+
+      intervalo = setInterval(() => {
+        numeroActual = Math.floor(Math.random() * 10) + 1;
+        display.innerHTML = numeroActual;
+      }, 200);
+
+      resultado.innerHTML = "";
+    }
+
+    function parar() {
+      clearInterval(intervalo);
+
+      if (numeroActual === 7) {
+        resultado.innerHTML = "Ganaste";
+      } else {
+        resultado.innerHTML = "Era el " + numeroActual + ", intentalo de nuevo.";
+      }
+    }
+
+    function reiniciar() {
+      jugar();
+    }
+  </script>
 </html>
